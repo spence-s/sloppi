@@ -20,6 +20,7 @@ agent/bin/
 agent/**/*.jsonl
 agent/**/*.log
 agent/*.json
+agent/install
 agent/pi-web-access
 sandbox.json
 permissions.json
