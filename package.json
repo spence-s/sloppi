@@ -39,6 +39,7 @@
   "dependencies": {
     "@playwright/cli": "0.1.22",
     "@sloppikit/sandbox": "file:packages/sandbox",
+    "pi-safetypin": "file:../pi-safetypin",
     "playwright": "1.64.0-alpha-1790635538000",
     "typebox": "^1.4.7",
     "unbash": "^5.1.0",
@@ -73,7 +74,7 @@
       "./agent/extensions/commit.ts",
       "./agent/extensions/permissions/index.ts",
       "./agent/extensions/rendered-fetch.ts",
-      "./node_modules/@sloppikit/sandbox/src/index.ts",
+      "./agent/extensions/safetypin.ts",
       "./agent/extensions/startup-banner.ts",
       "./agent/extensions/usage.ts",
       "./agent/extensions/shell-ui.ts",

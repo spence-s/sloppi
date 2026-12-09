@@ -29,6 +29,7 @@ pi-acp
 .playwright-cli
 staging.json
 commit-model.json
+agent/extensions/pi-context-view.json
 
 # Explicit request captures contain private prompts and conversation history.
 request-capture-*/
