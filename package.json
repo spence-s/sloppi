@@ -17,8 +17,8 @@
     "check": "tsc -p tsconfig.json",
     "lint": "xo",
     "release": "np",
-    "test": "node --test test/**/* && npm run test --workspaces --if-present",
-    "test:coverage": "node --test --experimental-test-coverage test/**/* && npm run test:coverage --workspaces --if-present",
+    "test": "node --test test/**/* && npm run test",
+    "test:coverage": "node --test --experimental-test-coverage test/**/* && npm run test:coverage",
     "test:watch": "node --test --watch test/**/* packages/*/test/*.test.ts",
     "update": "ncu -i && npm run update:playwright",
     "update:playwright": "npm install --save-exact @playwright/cli@latest playwright@$(npm view @playwright/cli@latest dependencies.playwright)"
@@ -27,9 +27,6 @@
     "agent/extensions",
     "agent/skills",
     "agent/themes"
-  ],
-  "workspaces": [
-    "packages/*"
   ],
   "keywords": [
     "pi-package",
@@ -64,9 +61,6 @@
     "@earendil-works/pi-coding-agent": "*",
     "@earendil-works/pi-tui": "*"
   },
-  "bundledDependencies": [
-    "@sloppikit/sandbox"
-  ],
   "pi": {
     "extensions": [
       "./agent/extensions/ask-mode.ts",
@@ -87,8 +81,5 @@
     "themes": [
       "./agent/themes/dracula.json"
     ]
-  },
-  "bundleDependencies": [
-    "@sloppikit/sandbox"
-  ]
+  }
 }
