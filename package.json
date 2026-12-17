@@ -63,7 +63,6 @@
   "pi": {
     "extensions": [
       "./agent/extensions/ask-mode.ts",
-      "./agent/extensions/capture-request.ts",
       "./agent/extensions/commit.ts",
       "./agent/extensions/rendered-fetch.ts",
       "./agent/extensions/startup-banner.ts",
