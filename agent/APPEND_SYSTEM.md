@@ -1,5 +1,7 @@
 # Extended directions for coding agents
 
+- Give `rg` an explicit path (`rg pattern .`) unless intentionally reading stdin.
+
 ## Code Style
 
 - Write code like a book: the reader should be able to follow its behavior top to bottom and left to right.
