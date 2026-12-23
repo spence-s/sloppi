@@ -68,11 +68,8 @@
       "./agent/extensions/startup-banner.ts",
       "./agent/extensions/usage.ts",
       "./agent/extensions/shell-ui.ts",
-      "./agent/extensions/zshrc.ts"
-    ],
-    "skills": [
-      "./agent/skills",
-      "./node_modules/@playwright/cli/skills"
+      "./agent/extensions/zshrc.ts",
+      "./agent/extensions/safetypin.ts"
     ],
     "themes": [
       "./agent/themes/dracula.json"
