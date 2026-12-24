@@ -379,7 +379,7 @@ export default function shellUi(pi: ExtensionAPI): void {
         commands: string[];
         draft: string;
         index: number;
-        prefix: '!' | '!!';
+        prefix: string;
       } | undefined;
 
       private shellHistoryRequest = 0;
@@ -398,7 +398,7 @@ export default function shellUi(pi: ExtensionAPI): void {
       }
 
       /**
-       Reads native Zsh history when Up is pressed in a `!` or `!!` command,
+       Reads native Zsh history when Up is pressed in a `!`, `!!`, or `!!!` command,
        then keeps navigation local to that snapshot. Literal prefix filtering
        preserves the existing shell-search behavior without interpreting input
        as a shell pattern. Zsh returns complete entries newest-first, including
@@ -440,9 +440,9 @@ export default function shellUi(pi: ExtensionAPI): void {
           return;
         }
 
-        const match = /^(?<prefix>!!|!)(?<query>[^\n]*)$/v.exec(currentText);
+        const match = /^(?<prefix>!{1,3}[\t ]?)(?<query>[^\n]*)$/v.exec(currentText);
         if (isUp && match?.groups !== undefined) {
-          const prefix: '!' | '!!' = currentText.startsWith('!!') ? '!!' : '!';
+          const prefix = match.groups.prefix ?? '!';
           const query = match.groups.query ?? '';
           const request = ++this.shellHistoryRequest;
           void readZshHistory(pi, ctx.cwd).then(result => {
