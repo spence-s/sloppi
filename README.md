@@ -62,9 +62,28 @@ pi install npm:pi-web-access
 - `startup-banner.ts` — replaces Pi's TUI header.
 - `usage.ts` — `/usage` shows remaining OpenAI five-hour and weekly subscription usage plus GitHub Copilot quotas.
 - `shell-ui.ts` — adds a Powerlevel10k-inspired prompt and status area to Pi's terminal UI. Up and Down browse matching native Zsh history while the editor contains a `!`, `!!`, or `!!!` host command; text after the marker is used as a literal prefix query.
-- `zshrc.ts` — loads `~/.zshrc` before evaluating host-side shell commands, preserving Zsh aliases and functions without enabling interactive prompt plugins. It uses `$SHELL` when that shell is Zsh. Commands are recorded in configured Zsh history. In the TUI, use `!i <command>` for terminal input (for example, `!i git add -p`) or `!!i <command>` to keep output out of model context. Direct `sudo` commands use this mode automatically. Pi captures stdout and stderr, not keystrokes, so anything the command prints is recorded. Use `!!!vim README.md` or `!!! htop` for full terminal control without output capture or model context. Direct `sudoedit`, `sudo -e`, and `sudo --edit` commands also get full terminal control.
+- `zshrc.ts` — loads `~/.zshrc` before evaluating host-side shell commands, preserving Zsh aliases and functions without enabling interactive prompt plugins. It uses `$SHELL` when that shell is Zsh. Commands are recorded in configured Zsh history. See [Zsh host commands](#zsh-host-commands).
 
 Sandbox overrides Pi's built-in `bash`, `edit`, `find`, `grep`, `ls`, `read`, and `write` tools. It also uses those sandboxed operations for `research_scout` filesystem access. This is the complete Sloppi sandbox boundary: tools supplied by other Pi extensions run with their normal host permissions unless those extensions provide their own isolation. Installing or enabling another extension does not automatically put its tools inside Sloppi's sandbox. Turning the sandbox off routes Sloppi's managed tools directly through the host with your user permissions.
+
+### Zsh host commands
+
+When `$SHELL` is Zsh, use these prefixes in Pi's TUI to run commands on the host. **Output saved in the conversation is not necessarily sent to the model.**
+
+| Example | Terminal input | Output saved in conversation | Output sent to model |
+| --- | --- | --- | --- |
+| `! git status` | No | Yes | Yes |
+| `!! git status` | No | Yes | No |
+| `!i git add -p` | Yes | Yes | Yes |
+| `!!i git add -p` | Yes | Yes | No |
+| `!!! vim .` | Yes | No | No |
+
+Use a space after `i`: `!i echo hey` runs `echo hey`, but `!iecho hey` tries to run `iecho hey`.
+
+- **For prompts**, use `!i` or `!!i`. Pi displays stdout and stderr as the command runs and saves both for scrollback. Choose `!!i` to review the output yourself without sharing it with the model. Pi doesn't capture keystrokes directly, but it does record anything the program echoes.
+- **For full-screen apps** like Vim or htop, use `!!!`. Unlike `!!i`, it connects stdout and stderr directly to the terminal instead of piping them through Pi. The app sees a real TTY, and its screen redraws stay out of the conversation.
+
+Direct `sudo` commands get terminal input automatically. Direct `sudoedit`, `sudo -e`, and `sudo --edit` commands get full terminal control without output capture.
 
 ### Request context report
 
